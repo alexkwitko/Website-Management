@@ -1,0 +1,56 @@
+# Supabase Configuration for LUX-HUB
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["https://localhost:3000"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+api_url = "http://localhost:54321"
+
+[functions.billing-checkout-session]
+verify_jwt = true
+
+[functions.billing-portal]
+verify_jwt = true
+
+[functions.billing-stripe-webhook]
+verify_jwt = false
+
+[functions.stripe-sync-product]
+verify_jwt = false
+
+[functions.delete-plan]
+verify_jwt = false
+
+[functions.update-plan-price]
+verify_jwt = false
+
+[functions.amend-subscription]
+verify_jwt = true
+
+[functions.process-refund]
+verify_jwt = true
+
+[functions.cancel-subscription]
+verify_jwt = true
